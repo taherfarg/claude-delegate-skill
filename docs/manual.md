@@ -4,7 +4,7 @@ Use these manual recipes when the `delegate` CLI is not installed on PATH or whe
 
 ## Once per session
 
-Run `codex login status` (it must say "Logged in using ChatGPT") and `agy models` (it must list Gemini models; if `gemini-3.8-flash-high` isn't listed, use the best Gemini model shown). If either fails, tell the user, because API-key billing or no login defeats the purpose.
+Run `codex login status` (it must say "Logged in using ChatGPT") and `agy models` (it must list Gemini models; if `gemini-4-neon-high` isn't listed, use the best Gemini model shown). If either fails, tell the user, because API-key billing or no login defeats the purpose.
 
 ## Setup per worker / reviewer
 
@@ -37,7 +37,7 @@ codex exec -C "<repo>" -s read-only --ephemeral -o "<D>/review_codex.md" - < "<D
 
 # Gemini goldfish / researcher: read-only. ALWAYS pin a Gemini model (agy also serves Claude models).
 cd "<repo>" && agy -p "Read <D>/review_brief.md and do exactly what it says." --mode plan \
-  --model gemini-3.8-flash-high --add-dir "<D>" --print-timeout 15m > "<D>/review_gemini.md" 2> "<D>/log_gemini.txt"
+  --model gemini-4-neon-high --add-dir "<D>" --print-timeout 15m > "<D>/review_gemini.md" 2> "<D>/log_gemini.txt"
 ```
 
 - **Time budget:** measured on a ~550-line page, the Codex worker took about 5 minutes, then kept testing itself. Reviews took 5 to 8 minutes each.

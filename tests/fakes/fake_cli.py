@@ -32,7 +32,7 @@ def main(name: str, args: list[str]) -> int:
         print("Logged in using ChatGPT")
         return 0
     if name == "agy" and args == ["models"]:
-        print("gemini-3.8-flash-high")
+        print("gemini-4-neon-high")
         return 0
 
     if mode == "quota":

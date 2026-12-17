@@ -2,6 +2,15 @@
 
 All notable changes to this project. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [2.2.0] - 2026-12-17
+
+### Added
+- **Product playbook** in `SKILL.md`: routes each phase of building a product (spec, architecture, plan, build, debug, review, ship) to the right installed skill (Superpowers, Anthropic's engineering and product-management plugins, `claude-api`, `mcp-builder`, `llm-evaluation`), with `delegate` as the engine for coding and review. AI features need an eval gate. Projects using Spec Kit keep its commands instead of running two processes.
+- `delegate doctor` lists missing playbook skills and where to get them. It only warns, it never fails.
+
+### Changed
+- Default Gemini model is now `gemini-4-neon-high`: Antigravity dropped the Gemini 3.8 models, so the old default made every Gemini review and coding run fail. Set `gemini_model` in `delegate.toml` to choose another (`agy models` lists them).
+
 ## [2.1.0] - 2026-11-27
 
 ### Added
@@ -38,6 +47,7 @@ All notable changes to this project. The format follows [Keep a Changelog](https
 ### Added
 - The `delegate` Claude Code skill: prompt-only orchestration of Codex (worker) and Gemini via `agy` (reviewer) on existing subscriptions, plus the goldfish review loop borrowed from [google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model).
 
+[2.2.0]: https://github.com/taherfarg/claude-delegate-skill/compare/v2.1.0...v2.2.0
 [2.1.0]: https://github.com/taherfarg/claude-delegate-skill/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/taherfarg/claude-delegate-skill/compare/v1.0.0...v2.0.0
 [1.0.0]: https://github.com/taherfarg/claude-delegate-skill/releases/tag/v1.0.0

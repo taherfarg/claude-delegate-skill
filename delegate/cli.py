@@ -239,6 +239,12 @@ def _cmd_doctor(args: argparse.Namespace) -> int:
         print(f"{status} {name} {detail}")
         if not ok:
             all_passed = False
+    # Playbook skills are recommendations: warn, never fail.
+    missing = setup.missing_playbook_skills()
+    for source, names in missing:
+        print(f"WARN skills missing {', '.join(names)} (get: {source})")
+    if not missing:
+        print("PASS skills all product-playbook skills found")
     return 0 if all_passed else 2
 
 

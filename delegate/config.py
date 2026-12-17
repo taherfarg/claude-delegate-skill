@@ -79,7 +79,7 @@ def load_config(repo_root: Path) -> Config:
         risk_high=DEFAULT_RISK_HIGH + _patterns(risk, "high"),
         secrets_allow=_patterns(secrets, "allow"),
         worktree_setup=_option(worktree, "setup", str),
-        gemini_model=_option(data, "gemini_model", str, "gemini-3.8-flash-high"),
+        gemini_model=_option(data, "gemini_model", str, "gemini-4-neon-high"),
         timeouts=timeouts,
     )
 

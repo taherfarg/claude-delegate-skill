@@ -1,6 +1,6 @@
 ---
 name: delegate
-description: Elephant + goldfish multi-agent workflow. Claude orchestrates; ChatGPT (Codex CLI) and Gemini (Antigravity `agy` CLI) do the work and review it on the user's own subscriptions. Use when building multi-step features or projects, when work can run in parallel, before calling code "done" (second-opinion review), when a large codebase needs scanning/research, or whenever the user mentions codex, chatgpt, gemini, antigravity, goldfish, second opinion, or saving Claude limits.
+description: Elephant + goldfish multi-agent workflow. Claude orchestrates; ChatGPT (Codex CLI) and Gemini (Antigravity `agy` CLI) do the work and review it on the user's own subscriptions. Use when building software products, multi-step features or projects (it routes each product phase to the right skill: spec, architecture, plan, TDD, review, ship), when work can run in parallel, before calling code "done" (second-opinion review), when a large codebase needs scanning/research, or whenever the user mentions codex, chatgpt, gemini, antigravity, goldfish, second opinion, or saving Claude limits.
 ---
 
 # Delegate: Claude is the elephant, Codex + Gemini are workers and goldfish
@@ -29,7 +29,7 @@ The `delegate` CLI provides a stdlib enforcement engine for this workflow so mec
 
 Verify external CLIs:
 - `codex login status` (must report "Logged in using ChatGPT")
-- `agy models` (must list Gemini models; configured model defaults to `gemini-3.8-flash-high`)
+- `agy models` (must list Gemini models; configured model defaults to `gemini-4-neon-high`)
 
 Install the engine:
 ```bash
@@ -122,6 +122,26 @@ To abandon an unwanted task:
 ```bash
 delegate abandon <id>
 ```
+
+## Building a product (playbook)
+
+When the user is building a software product (an app, a SaaS, an AI feature, anything shipped to users), go through these phases in order. Use the named skill for each phase, and skip a phase that doesn't apply with one line saying why. `delegate` stays the engine for coding, checking and reviewing; the other skills shape what gets built.
+
+| Phase | Skill | Output |
+|---|---|---|
+| 1. Product | `product-management:write-spec` (what and for whom), then `superpowers:brainstorming` | a design doc the user approved |
+| 2. Architecture | `engineering:architecture` (an ADR per big choice), `engineering:system-design` | ADRs, a component sketch |
+| 3. Plan | `superpowers:writing-plans` | tasks; **each task becomes one `delegate task new`** (`--worktree` for independent ones) |
+| 4. Build | `superpowers:test-driven-development` in every brief, plus the stack skill (`frontend-design`, `fastapi`, …); AI features: `claude-api`, `mcp-builder`, `rag-implementation` | `delegate work` → `verify` |
+| 5. Debug | `superpowers:systematic-debugging` | the root cause before any fix |
+| 6. Review | `delegate review`; `security-review` for auth, payments or user data; `design:accessibility-review` for UI | triaged findings |
+| 7. Ship | `superpowers:verification-before-completion`, `engineering:deploy-checklist`, `superpowers:finishing-a-development-branch` | `delegate done`, release |
+
+Rules for the playbook:
+- **One process at a time.** Where a Superpowers skill and `delegate` cover the same step, `delegate` wins: use `delegate work` instead of subagent-driven-development for coding, and `delegate review` instead of requesting-code-review.
+- **Spec Kit projects:** if the repo already has `.specify/`, use its `/speckit.*` commands for phases 1 and 3 instead of brainstorming and writing-plans. Never run both.
+- **AI features need evals.** Any code path that calls an LLM gets an eval suite (`llm-evaluation`) wired as a gate in `delegate.toml` (for example `evals = "python -m evals"`), so a prompt or model change can't reach `done` untested.
+- **Missing skills:** `delegate doctor` lists the ones that aren't installed and where to get them. If one is missing, do that phase without it and tell the user.
 
 ## Rules
 

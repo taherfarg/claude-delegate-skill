@@ -8,7 +8,7 @@ def test_defaults_without_file(tmp_path):
     config = load_config(tmp_path)
 
     assert config.gates == {}
-    assert config.gemini_model == "gemini-3.8-flash-high"
+    assert config.gemini_model == "gemini-4-neon-high"
     assert config.timeouts.worker == 900
     assert config.project == tmp_path.name
 
@@ -46,4 +46,4 @@ def test_invalid_toml_is_clean_error(tmp_path):
 
 def test_version(capsys):
     main(["--version"])
-    assert capsys.readouterr().out.strip() == "2.1.0"
+    assert capsys.readouterr().out.strip() == "2.2.0"

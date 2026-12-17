@@ -68,7 +68,7 @@ def main() -> int:
 
         # delegate.toml
         toml_content = (
-            'gemini_model = "gemini-3.8-flash-high"\n\n'
+            'gemini_model = "gemini-4-neon-high"\n\n'
             "[gates]\n"
             'test = \'python -c "import a"\'\n'
         )

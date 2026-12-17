@@ -10,7 +10,7 @@
   <a href="https://github.com/taherfarg/claude-delegate-skill/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/taherfarg/claude-delegate-skill?color=a53b20"></a>
   <img alt="Python 3.11+" src="https://img.shields.io/badge/python-3.11%2B-3776ab">
   <img alt="Runtime dependencies: 0" src="https://img.shields.io/badge/runtime%20deps-0-41624c">
-  <img alt="Tests: 139" src="https://img.shields.io/badge/tests-139-41624c">
+  <img alt="Tests: 144" src="https://img.shields.io/badge/tests-144-41624c">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-595c52"></a>
 </p>
 
@@ -100,7 +100,7 @@ If `delegate` isn't on PATH, add Python's user `Scripts` folder to it, or use `p
 
 | Command | What it does |
 |---|---|
-| `delegate doctor` | checks the Codex login, the `agy` model, git and Python |
+| `delegate doctor` | checks the Codex login, the `agy` model, git, Python, and which playbook skills are installed |
 | `delegate init` | writes `delegate.toml` with gates detected from your stack |
 | `delegate task new <id> --title T --files G… [--worktree]` | records the baseline, your uncommitted edits, and the task's scope |
 | `delegate scope <id> add G…` | widens the scope |
@@ -117,7 +117,7 @@ If `delegate` isn't on PATH, add Python's user `Scripts` folder to it, or use `p
 <details><summary><code>delegate.toml</code> example</summary>
 
 ```toml
-gemini_model = "gemini-3.8-flash-high"
+gemini_model = "gemini-4-neon-high"
 
 [gates]
 lint = "npm run lint"
@@ -140,6 +140,22 @@ agy_review = 480
 gate = 600
 ```
 </details>
+
+## Building a product
+
+For a real product, `SKILL.md` adds a **playbook** that routes each phase to the best skill you already have, while `delegate` stays the engine for coding, checking and reviewing:
+
+| Phase | Skill |
+|---|---|
+| Product | `write-spec`, then Superpowers `brainstorming` |
+| Architecture | `architecture` (ADRs), `system-design` |
+| Plan | Superpowers `writing-plans`: each task becomes a `delegate task` |
+| Build | TDD in every brief, plus your stack skill; AI features use `claude-api`, `mcp-builder`, `rag-implementation` |
+| Debug | Superpowers `systematic-debugging` |
+| Review | `delegate review`, plus `security-review` and accessibility review where they apply |
+| Ship | `verification-before-completion`, `deploy-checklist` |
+
+AI features must ship with an eval suite wired as a gate, so a prompt change can't reach `done` untested. Projects that already use [Spec Kit](https://github.com/github/spec-kit) keep its `/speckit.*` commands for spec and plan; the playbook never runs both. `delegate doctor` tells you which skills are missing and where to get them.
 
 ## Proof it works
 

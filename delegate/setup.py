@@ -18,7 +18,7 @@ def doctor(cfg: Config | None = None, model: str | None = None) -> list[tuple[st
         try:
             target_model = load_config(main_root(Path.cwd())).gemini_model
         except Exception:
-            target_model = "gemini-3.8-flash-high"
+            target_model = "gemini-4-neon-high"
 
     # 1. codex login status contains ChatGPT
     try:
@@ -70,6 +70,37 @@ def doctor(cfg: Config | None = None, model: str | None = None) -> list[tuple[st
         ("git", git_ok, git_detail),
         ("python", py_ok, py_detail),
     ]
+
+
+# Skills the product playbook in SKILL.md routes to, grouped by where you get them.
+# Only skills that install as files are checked; built-ins (security-review, claude-api) aren't.
+PLAYBOOK_SKILLS: list[tuple[str, list[str]]] = [
+    ("/plugin install superpowers@claude-plugins-official",
+     ["brainstorming", "writing-plans", "test-driven-development",
+      "systematic-debugging", "verification-before-completion"]),
+    ("Anthropic's engineering plugin (knowledge-work-plugins)",
+     ["architecture", "system-design", "deploy-checklist"]),
+    ("Anthropic's product-management plugin (knowledge-work-plugins)", ["write-spec"]),
+    ("github.com/anthropics/skills", ["mcp-builder", "frontend-design"]),
+    ("an LLM evaluation skill", ["llm-evaluation"]),
+]
+
+
+def installed_skills(home: Path) -> set[str]:
+    # plugins/marketplaces holds catalog copies that aren't installed, so it's skipped.
+    roots = [
+        home / ".claude" / "skills",
+        home / ".claude" / "plugins" / "cache",
+        home / ".claude" / "plugins" / "synced",
+        home / ".agents" / "skills",
+    ]
+    return {p.parent.name for root in roots if root.is_dir() for p in root.rglob("SKILL.md")}
+
+
+def missing_playbook_skills(home: Path | None = None) -> list[tuple[str, list[str]]]:
+    found = installed_skills(home or Path.home())
+    missing = [(src, [n for n in names if n not in found]) for src, names in PLAYBOOK_SKILLS]
+    return [(src, names) for src, names in missing if names]
 
 
 def init(repo: Path) -> Path:
