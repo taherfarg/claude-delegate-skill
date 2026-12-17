@@ -2,6 +2,14 @@
 
 All notable changes to this project. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [2.2.1] - 2026-12-17
+
+### Fixed
+- **Approve/review deadlock.** After fixes past the 3-round review cap, the review was stale, `review` refused a new round and `done` could never pass. A human approval of exactly the current diff now unlocks the fresh round `done` needs.
+- **False "unavailable".** A reviewer that exited cleanly was marked out of quota when the reviewed code contained words like `rate_limit`. Only a failed run is checked for quota messages now.
+
+Both were found and fixed with tests in real use on another project, then ported here.
+
 ## [2.2.0] - 2026-12-17
 
 ### Added
@@ -50,6 +58,7 @@ All notable changes to this project. The format follows [Keep a Changelog](https
 ### Added
 - The `delegate` Claude Code skill: prompt-only orchestration of Codex (worker) and Gemini via `agy` (reviewer) on existing subscriptions, plus the goldfish review loop borrowed from [google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model).
 
+[2.2.1]: https://github.com/taherfarg/claude-delegate-skill/compare/v2.2.0...v2.2.1
 [2.2.0]: https://github.com/taherfarg/claude-delegate-skill/compare/v2.1.0...v2.2.0
 [2.1.0]: https://github.com/taherfarg/claude-delegate-skill/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/taherfarg/claude-delegate-skill/compare/v1.0.0...v2.0.0

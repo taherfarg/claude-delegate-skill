@@ -398,7 +398,11 @@ def run_review(
         1 for r in task.reviews
         if any(v.get("status") == "ran" for v in r.get("reviewers", {}).values())
     )
-    if real_rounds >= 3:
+    # The human's approval of exactly this diff allows the fresh round `done` still needs.
+    approved_now = bool(
+        task.approval and task.approval.get("diff_hash") == state.hash_diff(task, tree)[1]
+    )
+    if real_rounds >= 3 and not approved_now:
         raise ReviewRefusal(
             f"review cap reached ({real_rounds}):ask the human — delegate approve {task.id} or delegate abandon {task.id}",
             exit_code=2,

@@ -131,6 +131,25 @@ def test_round_cap(repo, fakes, monkeypatch, capsys):
     assert "review cap reached (3)" in out
 
 
+def test_human_approval_unlocks_one_round_past_cap(repo, fakes, monkeypatch):
+    # Fixes made after round 3 leave the review stale; the human's approval of exactly this
+    # diff must allow the fresh round that `done` needs, or approve/review deadlock.
+    monkeypatch.chdir(repo)
+    cfg = load_config(repo)
+    task = state.create_task(repo, "t1", "test task", ["**"], cfg)
+    (repo / "src").mkdir()
+    (repo / "src/a.py").write_text("x = 1\n", encoding="utf-8")
+    _, current = state.hash_diff(task, repo)
+    task.reviews = [
+        {"round": n, "diff_hash": f"h{n}", "reviewers": {"codex": {"status": "ran", "findings": []}}}
+        for n in (1, 2, 3)
+    ]
+    task.approval = {"diff_hash": current}
+    state.save_task(repo, task)
+
+    assert main(["review", "t1", "--goal", "Check code"]) != 2
+
+
 def test_lockfile_omitted_from_patch_but_in_hash(repo, fakes, monkeypatch):
     monkeypatch.setenv("FAKE_CODEX", "none")
     monkeypatch.setenv("FAKE_AGY", "none")

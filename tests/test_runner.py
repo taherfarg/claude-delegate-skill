@@ -50,6 +50,13 @@ def test_unavailable_detected(tmp_path, fakes, monkeypatch):
     assert result.unavailable is True
 
 
+def test_clean_exit_mentioning_rate_limit_is_available(tmp_path):
+    cmd = [sys.executable, "-c", "print('case \"over_request_rate_limit\":')"]
+    result = runner.run(cmd, tmp_path, tmp_path / "ok.log", timeout=10)
+    assert result.exit_code == 0
+    assert result.unavailable is False
+
+
 def test_parallel_runs_concurrently(tmp_path):
     cmd = [sys.executable, "-c", "import time; time.sleep(2)"]
     logs = [tmp_path / "first.log", tmp_path / "second.log"]

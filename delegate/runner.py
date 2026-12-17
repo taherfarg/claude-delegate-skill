@@ -91,8 +91,12 @@ def _run(command: list[str] | str, cwd: Path, log_path: Path, timeout: int,
                     _kill_tree(process)
                     exit_code = None
         duration = time.monotonic() - start
-        with log_path.open(encoding="utf-8", errors="replace") as stream:
-            unavailable = any(is_unavailable(line) for line in stream)
+        # A clean exit is never "unavailable": the log also echoes the code under review,
+        # which can contain words like "rate_limit".
+        unavailable = False
+        if exit_code != 0:
+            with log_path.open(encoding="utf-8", errors="replace") as stream:
+                unavailable = any(is_unavailable(line) for line in stream)
     except OSError as exc:
         raise DelegateError(str(exc)) from exc
     return RunResult(exit_code, exit_code is None, unavailable, duration, log_path)

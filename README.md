@@ -10,7 +10,7 @@
   <a href="https://github.com/taherfarg/claude-delegate-skill/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/taherfarg/claude-delegate-skill?color=a53b20"></a>
   <img alt="Python 3.11+" src="https://img.shields.io/badge/python-3.11%2B-3776ab">
   <img alt="Runtime dependencies: 0" src="https://img.shields.io/badge/runtime%20deps-0-41624c">
-  <img alt="Tests: 145" src="https://img.shields.io/badge/tests-145-41624c">
+  <img alt="Tests: 147" src="https://img.shields.io/badge/tests-147-41624c">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-595c52"></a>
 </p>
 
