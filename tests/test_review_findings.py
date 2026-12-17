@@ -2,6 +2,7 @@
 import json
 
 from delegate import gates, review, state, work
+from delegate.cli import main
 from delegate.config import load_config
 
 
@@ -83,3 +84,24 @@ def test_diff_stat_has_no_phantom_crlf_changes(repo):
     (repo / "b.py").write_text("y = 2\n", encoding="utf-8")
     stat = work.diff_stat(task, state.task_tree(repo, task))
     assert "b.py" in stat and "README.md" not in stat
+
+
+def test_codex_review_gets_the_diff_inline(repo, fakes, monkeypatch):
+    # Real-CLI bug: Codex's read-only sandbox on Windows can't read the temp exchange
+    # folder, so it answered COULD NOT READ <diff.patch> and never reviewed anything.
+    monkeypatch.setenv("FAKE_CODEX", "none")
+    monkeypatch.setenv("FAKE_AGY", "none")
+    monkeypatch.chdir(repo)
+    state.create_task(repo, "t1", "task", ["**"], load_config(repo))
+    (repo / "src").mkdir()
+    (repo / "src/a.py").write_text("unique_marker_value = 42\n", encoding="utf-8")
+
+    assert main(["review", "t1", "--goal", "Check code"]) == 0
+
+    prompt = (fakes / "codex.stdin").read_text(encoding="utf-8")
+    assert "+unique_marker_value = 42" in prompt
+    assert "Read the diff at" not in prompt
+    assert "NO FINDINGS" in prompt  # still the full brief
+    # agy keeps reading the diff from the exchange folder
+    agy_args = (fakes / "agy.args").read_text(encoding="utf-8")
+    assert "unique_marker_value" not in agy_args

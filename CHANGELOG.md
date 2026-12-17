@@ -11,6 +11,9 @@ All notable changes to this project. The format follows [Keep a Changelog](https
 ### Changed
 - Default Gemini model is now `gemini-4-neon-high`: Antigravity dropped the Gemini 3.8 models, so the old default made every Gemini review and coding run fail. Set `gemini_model` in `delegate.toml` to choose another (`agy models` lists them).
 
+### Fixed
+- **Codex reviews never ran on Windows.** Its read-only sandbox can't read the temp folder the diff was handed over in, so it answered `COULD NOT READ` and counted as `not_run`. Codex now gets the diff inline on stdin. Verified with real Codex: a Gemini-written change reached `ready` only after Codex's clean review.
+
 ## [2.1.0] - 2026-11-27
 
 ### Added

@@ -28,6 +28,8 @@ def main(name: str, args: list[str]) -> int:
     mode = _next_mode(name, counter)
     with (counter.parent / f"{name}.args").open("a", encoding="utf-8") as f:
         f.write(json.dumps(args) + "\n")
+    if args and args[-1] == "-":  # prompt on stdin, as codex exec reads it
+        (counter.parent / f"{name}.stdin").write_bytes(sys.stdin.buffer.read())
     if name == "codex" and args == ["login", "status"]:
         print("Logged in using ChatGPT")
         return 0

@@ -450,6 +450,17 @@ def run_review(
         minutes=minutes,
     )
     brief_path.write_text(brief_content, encoding="utf-8")
+    # Codex's read-only sandbox can't read the temp folder on Windows, so it gets the diff
+    # inline on stdin; it still reads the changed files inside the repo.
+    codex_brief_path = exchange / "review_brief_codex.md"
+    codex_brief_path.write_text(
+        brief_content.replace(
+            f"Read the diff at {patch_path.resolve().as_posix()}\n",
+            "The diff is at the end of this brief.\n",
+        )
+        + f"\nDiff\n```diff\n{patch_content}\n```\n",
+        encoding="utf-8",
+    )
 
     codex_out = taskdir / "review_codex.md"
     gemini_out = taskdir / "review_gemini.md"
@@ -458,7 +469,7 @@ def run_review(
 
     try:
         results = runner.run_parallel([
-            lambda: _run_reviewer("codex", tree, taskdir, brief_path, cfg),
+            lambda: _run_reviewer("codex", tree, taskdir, codex_brief_path, cfg),
             lambda: _run_reviewer("gemini", tree, taskdir, brief_path, cfg),
         ])
     finally:
